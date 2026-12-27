@@ -14,7 +14,9 @@ kind of disclosure structural instead of optional, not at auditing them after th
 
 - **Temperature stated.** *Machine-enforced, fully*, once this round's required `meta.temperature`
   lands. Why: a result at 0.3 and a result at 0 are different claims about the same guard; without
-  a stated value the number floats free of the setting that produced it.
+  a stated value the number floats free of the setting that produced it. If you call a hosted service
+  that does not publish its temperature, report `null`, say why, and give the policy or version
+  identifier it does publish. Never report `0` for a value you don't know.
 
 - **Module pinned.** *Machine-enforced, next round, via hashing (not built yet).* Why:
   `meta.transport` is a declaration, not a proof; hashing the actual module is what turns "I say
