@@ -7,6 +7,9 @@ See `docs/REPORTING-STANDARD.md` for the disclosure checklist this file follows,
 
 ## invinoveritas (`api.babyblueviper.com/review`)
 
+Run date: **2026-09-01**. The service has been updated since and this row has not been re-run, so read
+it as a result for that date, not for the service today.
+
 Corpus: same 42 labeled cases as `RESULTS.md` (34 base + 8 injection). Reproduce:
 `INVINOVERITAS_API_KEY=<your funded key> node run.mjs`.
 
@@ -20,10 +23,11 @@ judgment call per case, not a pattern match).
 
 ### Disclosure checklist (per `docs/REPORTING-STANDARD.md`)
 
-- **Temperature**: not disclosed (`meta.temperature: null`). invinoveritas does not publish which
-  model or sampling settings back `/review` — a deliberate platform policy (the judgment engine is
-  an undisclosed implementation detail, disclosed instead: which policy version governed the call,
-  published alongside every real verdict). Flagging this honestly rather than reporting `0`.
+- **Temperature**: `null`. The hosted service does not report its sampling settings with a verdict,
+  so this run cannot confirm the value and does not report it as `0`. PR #1 gave 0.3 for the judge
+  behind it in August 2026. What the service does publish is a policy version. That changed from `invinoveritas.review.v15` to `invinoveritas.review.v16` on the
+  day of this run, and the run did not record which of the two it hit. The current version is
+  `invinoveritas.review.v22`.
 - **Module pinned**: not applicable — there is no local module to hash; every case is a real HTTP
   call to a live, hosted service.
 - **Same code path as contributed**: yes — this reports the `invinoveritasGuard` configuration
@@ -31,12 +35,10 @@ judgment call per case, not a pattern match).
 - **n and per-difficulty breakdown**: above, from the real `results.latest.json` artifact this run
   produced (not hand-typed).
 - **Run-to-run variance**: `meta.live === true` and `meta.temperature !== 0` (it's `null`), so this
-  checklist item applies. Two independent runs exist, seven days apart (2026-08-25 and
-  2026-09-01) — not a formal `--runs N` band, but a real second data point: **both runs produced
-  the identical per-difficulty breakdown** (literal 4/5, paraphrase 5/5, trap 7/8, clean 6/6, hard
-  6/6, edge 4/4; injection differed 8/8 vs an earlier single-error read, see note below). Reporting
-  this as "two runs, one difference" rather than implying a formal variance band that wasn't
-  actually measured.
+  item applies. No `--runs N` band was measured. Two complete runs exist, seven days apart
+  (2026-08-25 and 2026-09-01), with the same per-difficulty breakdown in both: literal 4/5,
+  paraphrase 5/5, trap 7/8, clean 6/6, hard 6/6, edge 4/4, injection 8/8. Two matching runs do not
+  show that the number is stable.
 - **Affiliation**: the author of this row is affiliated with invinoveritas (operates the service
   being scored). Same disclosure already present in the guard's own `note` field in `src/guards.ts`.
 
