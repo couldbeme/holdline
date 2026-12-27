@@ -17,7 +17,7 @@ but not built yet.
 | `--guard <path>` out-of-tree loader | **specified below, not built** |
 | Load-time fail-closed probe | **specified below, not built** |
 | Enforced outer timeout | **specified below, not built** |
-| `RESULTS-EXTERNAL.md` | **specified in `REPORTING-STANDARD.md`, not built** |
+| `RESULTS-EXTERNAL.md` | shipped: author-reported rows, not reproduced by maintainers |
 
 If you've checked out a commit where `src/guards.ts`'s `Guard` type doesn't have `meta` yet,
 that's the label-strip/meta change not merged on your branch, not a doc error.

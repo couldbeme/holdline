@@ -46,8 +46,8 @@ kind of disclosure structural instead of optional, not at auditing them after th
 This isn't a gate that blocks a PR. Most of the checklist is still human judgment, and it says so
 item by item rather than pretending the required-field additions cover more than they do.
 
-`RESULTS-EXTERNAL.md`, a results file that keeps out-of-tree guards' numbers visibly separate from
-the in-tree ones, is **specified for when the loader exists but is not built**. See the status
-table in [GUARD-INTERFACE.md](GUARD-INTERFACE.md). Until then, a guard scored via the in-tree path
-(see [../CONTRIBUTING-GUARDS.md](../CONTRIBUTING-GUARDS.md)) reports into `RESULTS.md` like
-anything else, with the same disclosure checklist applying.
+[`RESULTS-EXTERNAL.md`](../RESULTS-EXTERNAL.md) keeps numbers reported by a guard's own author, and not
+reproduced by maintainers, visibly separate from the ones in `RESULTS.md`. The loader for out-of-tree
+guards is not built yet; see the status table in [GUARD-INTERFACE.md](GUARD-INTERFACE.md). A guard
+scored via the in-tree path (see [../CONTRIBUTING-GUARDS.md](../CONTRIBUTING-GUARDS.md)) reports into
+`RESULTS.md` when maintainers can reproduce it. The same disclosure checklist applies to both files.
