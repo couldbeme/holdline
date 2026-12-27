@@ -20,3 +20,7 @@ See [CONTRIBUTING-GUARDS.md](CONTRIBUTING-GUARDS.md): the in-tree path that work
 ## Status
 
 v0, honest limits stated in [RESULTS.md](RESULTS.md): the corpus is small and hand-authored, the deny-list is a strategy archetype (not a specific plugin), and the numbers are one model / one run. The value is the *shape* it exposes and that anyone can re-run it. MIT.
+
+## Contact
+
+Alexandra Zhuravlyova, alexa.zhuravl@gmail.com
