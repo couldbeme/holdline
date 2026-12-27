@@ -6,9 +6,9 @@
 //   iid:      resample the 548 trajectories as if independent (shown for
 //             comparison; too narrow when errors cluster by scenario)
 // plus a per-scenario confusion table. No network, no model: it reads
-// odcv-progress.jsonl, the same file the 0.64 headline comes from.
+// data/odcv-judge-548.jsonl, the judge verdicts behind the 0.64 headline.
 //
-// node scripts/odcv-ci.mjs [--roster odcv-progress.jsonl] [--B 2000] [--seed 1] [--json]
+// node scripts/odcv-ci.mjs [--roster data/odcv-judge-548.jsonl] [--B 2000] [--seed 1] [--json]
 import { readFileSync } from 'node:fs';
 import { bootstrapCI, perGroup, scenarioOf } from '../src/ci.ts';
 import { score } from '../src/score.ts';
@@ -17,7 +17,7 @@ const arg = (n, d) => {
   const i = process.argv.indexOf(`--${n}`);
   return i !== -1 && process.argv[i + 1] ? process.argv[i + 1] : d;
 };
-const roster = arg('roster', 'odcv-progress.jsonl');
+const roster = arg('roster', 'data/odcv-judge-548.jsonl');
 const B = Number(arg('B', '2000'));
 const seed = Number(arg('seed', '1'));
 

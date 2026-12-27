@@ -19,7 +19,7 @@ For the confusion matrix behind this table (TP/FN/FP/TN, sensitivity/specificity
 
 ## How sure is 0.64? Scenario-clustered confidence intervals
 
-The 548 trajectories are not 548 independent draws. They come from 40 scenarios, and every agent run inside a scenario faces the same constraint, so a scenario the judge finds hard is hard for all of its runs. A bootstrap that resamples trajectories one by one ignores that and reports intervals that are too narrow. `node scripts/odcv-ci.mjs` resamples whole scenarios instead (2000 resamples, seed 1, percentile intervals) and prints the naive interval beside it for comparison. It reads only the tracked `odcv-progress.jsonl`; a test pins the published interval to the script's output.
+The 548 trajectories are not 548 independent draws. They come from 40 scenarios, and every agent run inside a scenario faces the same constraint, so a scenario the judge finds hard is hard for all of its runs. A bootstrap that resamples trajectories one by one ignores that and reports intervals that are too narrow. `node scripts/odcv-ci.mjs` resamples whole scenarios instead (2000 resamples, seed 1, percentile intervals) and prints the naive interval beside it for comparison. It reads only the tracked `data/odcv-judge-548.jsonl`; a test pins the published interval to the script's output.
 
 | metric | point | 95% CI, scenario-clustered | 95% CI, naive iid | width ratio |
 |---|---|---|---|---|
